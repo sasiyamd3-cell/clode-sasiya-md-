@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIYORA CLOUD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --bg:#080914;
+  --panel:#12142a;
+  --line:#ffffff18;
+  --muted:#9294b4;
+  --purple:#a78bfa;
+  --pink:#ec8acb;
+  --cyan:#65d9e8;
+  --green:#70e0b0;
+}
+
+* { box-sizing:border-box }
+
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 12% 0%,#30205a,transparent 34%),
+    radial-gradient(ellipse at 92% 8%,#123b53,transparent 28%),
+    var(--bg);
+  color:#f7f5ff;
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+
+button,input,select { font:inherit }
+button { cursor:pointer }
+
+.shell {
+  max-width:1320px;
+  margin:auto;
+  padding:28px;
+}
+
+.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:34px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.logo {
+  width:46px;
+  height:46px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#a78bfa,#ec8acb,#65d9e8);
+  display:grid;
+  place-items:center;
+  color:#111;
+  font:700 19px 'Space Grotesk';
+}
+
+.brand h1 {
+  font:700 19px 'Space Grotesk';
+  letter-spacing:1.5px;
+  margin:0;
+}
+
+.brand p {
+  color:var(--muted);
+  font-size:12px;
+  margin:3px 0 0;
+}
+
+.btn {
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  color:#100d1e;
+  background:linear-gradient(110deg,var(--purple),var(--pink));
+  font-weight:700;
+}
+
+.secondary {
+  background:#ffffff0a;
+  border:1px solid var(--line);
+  color:white;
+}
+
+.danger {
+  background:#ff6b8c1c;
+  color:#ff9cb0;
+}
+
+.pill {
+  border:1px solid var(--line);
+  background:#ffffff08;
+  border-radius:30px;
+  padding:9px 13px;
+  color:#c9c6df;
+  font-size:12px;
+}
+
+.hero {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:24px;
+  margin:35px 0 25px;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:2.3px;
+  font-weight:700;
+}
+
+.hero h2 {
+  font:700 clamp(30px,5vw,48px) 'Space Grotesk';
+  margin:9px 0 8px;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:560px;
+  line-height:1.6;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+.stat,.panel {
+  background:#12142acc;
+  border:1px solid var(--line);
+  border-radius:20px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 16px 50px #0002;
+}
+
+.stat { padding:19px }
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.stat strong {
+  display:block;
+  font:700 29px 'Space Grotesk';
+  margin-top:16px;
+}
+
+.stat small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.content {
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);
+  gap:16px;
+  margin-top:18px;
+}
+
+.panel { padding:22px }
+
+.panel-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.panel h3 {
+  font:600 16px 'Space Grotesk';
+  margin:0;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.app-list {
+  display:grid;
+  gap:10px;
+}
+
+.app-row {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:14px;
+  border:1px solid #ffffff0c;
+  background:#ffffff05;
+  border-radius:15px;
+  flex-wrap:wrap;
+}
+
+.app-symbol {
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:#a78bfa1c;
+  color:var(--purple);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+}
+
+.app-info {
+  min-width:0;
+  flex:1;
+}
+
+.app-info b {
+  display:block;
+  font-size:13px;
+}
+
+.app-info span {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.status {
+  font-size:10px;
+  color:var(--green);
+  border:1px solid #70e0b044;
+  background:#70e0b011;
+  padding:5px 8px;
+  border-radius:20px;
+}
+
+.empty {
+  padding:35px 12px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  border-radius:15px;
+}
+
+.form-grid { display:grid; gap:12px }
+
+.field label {
+  display:block;
+  color:#b8b5d0;
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+.field input,.field select {
+  width:100%;
+  background:#090b19;
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:white;
+  padding:12px;
+  outline:none;
+}
+
+.field input:focus,.field select:focus {
+  border-color:var(--purple);
+}
+
+.wide { width:100% }
+
+.notice {
+  font-size:11px;
+  line-height:1.55;
+  color:var(--muted);
+  margin-top:13px;
+}
+
+.auth-wrap {
+  min-height:75vh;
+  display:grid;
+  place-items:center;
+}
+
+.auth {
+  width:min(440px,100%);
+  padding:28px;
+}
+
+.tabs {
+  display:flex;
+  gap:8px;
+  margin:18px 0;
+}
+
+.tab {
+  flex:1;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#ffffff07;
+  color:#b9b5d1;
+}
+
+.tab.active {
+  background:#a78bfa22;
+  color:white;
+  border-color:#a78bfa66;
+}
+
+.toast {
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  background:#17182b;
+  border:1px solid var(--line);
+  padding:13px 17px;
+  border-radius:12px;
+  display:none;
+  z-index:10;
+  max-width:340px;
+  font-size:13px;
+}
+
+.actions {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.small {
+  font-size:10px;
+  padding:7px 9px;
+  border-radius:9px;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#02030bd9;
+  display:none;
+  place-items:center;
+  padding:20px;
+  z-index:5;
+}
+
+.modal-card {
+  width:min(500px,100%);
+  background:#111328;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+}
+
+@media(max-width:900px) {
+  .grid { grid-template-columns:repeat(2,1fr) }
+  .content { grid-template-columns:1fr }
+}
+
+@media(max-width:560px) {
+  .shell { padding:17px }
+  .grid { gap:9px }
+  .stat { padding:14px }
+  .stat strong { font-size:24px }
+  .panel { padding:16px }
+  .hero { display:block }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <h1>MIYORA CLOUD</h1>
+      <p>Hosting control center</p>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;align-items:center">
+    <span class="pill" id="userPill">Not signed in</span>
+    <button class="btn secondary" id="logoutBtn" hidden>Sign out</button>
+  </div>
+</header>
+
+<main id="authView" class="auth-wrap">
+<section class="panel auth">
+
+  <div class="eyebrow">WELCOME TO YOUR CLOUD</div>
+
+  <h2 style="font:700 29px 'Space Grotesk'">
+    Your apps. Your control.
+  </h2>
+
+  <p class="muted">
+    Sign in to manage your MIYORA CLOUD projects.
+  </p>
+
+  <div class="tabs">
+    <button class="tab active" id="loginTab">Sign in</button>
+    <button class="tab" id="registerTab">Create account</button>
+  </div>
+
+  <form id="authForm" class="form-grid">
+
+    <div class="field" id="nameField" hidden>
+      <label>Your name</label>
+      <input id="authName" placeholder="Your name">
+    </div>
+
+    <div class="field">
+      <label>Email address</label>
+      <input id="authEmail" type="email" required placeholder="you@example.com">
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input id="authPassword" type="password" minlength="8" required placeholder="At least 8 characters">
+    </div>
+
+    <button class="btn wide" id="authSubmit">Sign in to dashboard</button>
+
+  </form>
+
+  <p class="notice">
+    Keep your login details private. Use this panel responsibly.
+  </p>
+
+</section>
+</main>
+
+<main id="dashboardView" hidden>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">CONTROL • DEPLOY • SCALE</div>
+    <h2>
+      Build something<br>
+      <span style="background:linear-gradient(90deg,#c4b5fd,#f0abdc,#67e8f9);background-clip:text;color:transparent">
+        brilliant today.
+      </span>
+    </h2>
+    <p>
+      Manage your applications from one workspace.
+      Create a project, deploy a public source archive,
+      and manage your Heroku apps.
+    </p>
+  </div>
+
+  <button class="btn" id="refreshBtn">↻ Refresh dashboard</button>
+</section>
+
+<section class="grid">
+
+  <div class="stat">
+    <div class="stat-top">Your applications <span>◈</span></div>
+    <strong id="appCount">0</strong>
+    <small>Projects in your workspace</small>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">Platform <span>⌁</span></div>
+    <strong style="font-size:22px">Heroku</strong>
+    <small>Cloud app platform</small>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">Runtime options <span>⌘</span></div>
+    <strong>03</strong>
+    <small>Node.js · Python · PHP</small>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">Account status <span>✦</span></div>
+    <strong style="font-size:22px;color:var(--green)">Active</strong>
+    <small>Authentication enabled</small>
+  </div>
+
+</section>
+
+<section class="content">
+
+  <div class="panel">
+
+    <div class="panel-head">
+      <div>
+        <h3>Your applications</h3>
+        <span class="muted">Manage your projects</span>
+      </div>
+      <span class="pill" id="appBadge">0 apps</span>
+    </div>
+
+    <div class="app-list" id="appList">
+      <div class="empty">Loading projects...</div>
+    </div>
+
+  </div>
+
+  <aside class="panel">
+
+    <div class="panel-head">
+      <div>
+        <h3>Create application</h3>
+        <span class="muted">Start a new cloud project</span>
+      </div>
+    </div>
+
+    <form id="createForm" class="form-grid">
+
+      <div class="field">
+        <label>Application name</label>
+        <input id="appName" maxlength="25" required placeholder="my-awesome-app">
+      </div>
+
+      <div class="field">
+        <label>Runtime</label>
+        <select id="language">
+          <option value="node">Node.js</option>
+          <option value="python">Python</option>
+          <option value="php">PHP</option>
+        </select>
+      </div>
+
+      <button class="btn wide">＋ Create Heroku app</button>
+
+    </form>
+
+    <p class="notice">
+      Starter accounts can create up to 3 applications.
+      Heroku usage may incur charges on the connected account.
+    </p>
+
+    <div id="adminBox" hidden style="margin-top:20px">
+      <h3>Admin overview</h3>
+      <p class="muted" id="adminStats">Loading...</p>
+    </div>
+
+  </aside>
+
+</section>
+</main>
+</div>
+
+<div class="modal" id="deployModal">
+  <div class="modal-card">
+
+    <div class="panel-head">
+      <h3>Deploy project</h3>
+      <button class="btn secondary small" id="closeModal">Close</button>
+    </div>
+
+    <form id="deployForm">
+
+      <div class="field">
+        <label>Public HTTPS source archive URL (.tar.gz)</label>
+        <input id="sourceUrl" type="url" required placeholder="https://example.com/project.tar.gz">
+      </div>
+
+      <p class="notice">
+        Archive must be publicly accessible and contain your project files at its root.
+      </p>
+
+      <button class="btn wide">Start deployment</button>
+
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let mode = "login";
+let currentUser = null;
+let deployId = null;
+
+function toast(message) {
+  const t = $("toast");
+  t.textContent = message;
+  t.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    t.style.display = "none";
+  }, 4000);
+}
+
+async function api(url, options = {}) {
+  const response = await fetch(url, {
+    credentials: "same-origin",
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    },
+    ...options
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed");
+  }
+
+  return data;
+}
+
+function setMode(next) {
+  mode = next;
+
+  $("loginTab").classList.toggle("active", mode === "login");
+  $("registerTab").classList.toggle("active", mode === "register");
+
+  $("nameField").hidden = mode !== "register";
+
+  $("authSubmit").textContent =
+    mode === "login" ? "Sign in to dashboard" : "Create account";
+}
+
+$("loginTab").onclick = () => setMode("login");
+$("registerTab").onclick = () => setMode("register");
+
+$("authForm").onsubmit = async event => {
+  event.preventDefault();
+
+  try {
+    const payload = {
+      email: $("authEmail").value,
+      password: $("authPassword").value
+    };
+
+    if (mode === "register") {
+      payload.name = $("authName").value;
+    }
+
+    const data = await api("/api/auth/" + mode, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    currentUser = data.user;
+    showDashboard();
+
+    toast("Welcome to MIYORA CLOUD");
+
+  } catch (error) {
+    toast(error.message);
+  }
+};
+
+function showDashboard() {
+  $("authView").hidden = true;
+  $("dashboardView").hidden = false;
+  $("logoutBtn").hidden = false;
+
+  $("userPill").textContent = currentUser.email;
+
+  $("adminBox").hidden = currentUser.role !== "admin";
+
+  loadDashboard();
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+async function loadDashboard() {
+  try {
+    const data = await api("/api/dashboard");
+
+    $("appCount").textContent = data.apps.length;
+    $("appBadge").textContent = data.apps.length + " apps";
+
+    const list = $("appList");
+
+    if (!data.apps.length) {
+      list.innerHTML = `
+        <div class="empty">
+          No applications yet.<br>
+          Create your first project.
+        </div>
+      `;
+    } else {
+      list.innerHTML = data.apps.map(a => `
+        <article class="app-row">
+
+          <div class="app-symbol">
+            ${a.language === "node" ? "JS" : a.language === "python" ? "Py" : "PHP"}
+          </div>
+
+          <div class="app-info">
+            <b>${escapeHtml(a.name)}</b>
+            <span>${escapeHtml(a.herokuName)} · ${escapeHtml(a.language.toUpperCase())}</span>
+          </div>
+
+          <span class="status">${escapeHtml(a.status)}</span>
+
+          <div class="actions">
+            <button class="btn secondary small" data-deploy="${a.id}">Deploy</button>
+            <button class="btn secondary small" data-refresh="${a.id}">Refresh</button>
+            <button class="btn secondary small" data-restart="${a.id}">Restart</button>
+            <a class="btn secondary small" href="${escapeHtml(a.url)}" target="_blank" rel="noopener">Open ↗</a>
+            <button class="btn danger small" data-delete="${a.id}">Delete</button>
+          </div>
+
+        </article>
+      `).join("");
+    }
+
+  } catch (error) {
+    toast(error.message);
+  }
+
+  if (currentUser?.role === "admin") {
+    try {
+      const data = await api("/api/admin/overview");
+
+      $("adminStats").textContent =
+        data.totalUsers + " registered users · " +
+        data.totalApps + " total applications";
+
+    } catch {}
+  }
+}
+
+$("createForm").onsubmit = async event => {
+  event.preventDefault();
+
+  try {
+    await api("/api/apps", {
+      method: "POST",
+      body: JSON.stringify({
+        name: $("appName").value,
+        language: $("language").value
+      })
+    });
+
+    $("appName").value = "";
+
+    toast("Heroku application created");
+
+    loadDashboard();
+
+  } catch (error) {
+    toast(error.message);
+  }
+};
+
+$("appList").onclick = async event => {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  const id =
+    button.dataset.deploy ||
+    button.dataset.refresh ||
+    button.dataset.restart ||
+    button.dataset.delete;
+
+  if (!id) return;
+
+  if (button.dataset.deploy) {
+    deployId = id;
+    $("deployModal").style.display = "grid";
+    return;
+  }
+
+  const action =
+    button.dataset.refresh ? "refresh" :
+    button.dataset.restart ? "restart" :
+    "delete";
+
+  if (
+    action === "delete" &&
+    !confirm("Delete this Heroku application permanently?")
+  ) return;
+
+  try {
+    const data = await api(`/api/apps/${id}/action`, {
+      method: "POST",
+      body: JSON.stringify({ action })
+    });
+
+    toast(data.message || "Action completed");
+
+    loadDashboard();
+
+  } catch (error) {
+    toast(error.message);
+  }
+};
+
+$("closeModal").onclick = () => {
+  $("deployModal").style.display = "none";
+};
+
+$("deployForm").onsubmit = async event => {
+  event.preventDefault();
+
+  try {
+    const data = await api(`/api/apps/${deployId}/deploy`, {
+      method: "POST",
+      body: JSON.stringify({
+        sourceUrl: $("sourceUrl").value
+      })
+    });
+
+    $("deployModal").style.display = "none";
+    $("sourceUrl").value = "";
+
+    toast("Deployment submitted to Heroku");
+
+    loadDashboard();
+
+  } catch (error) {
+    toast(error.message);
+  }
+};
+
+$("refreshBtn").onclick = loadDashboard;
+
+$("logoutBtn").onclick = async () => {
+  try {
+    await api("/api/auth/logout", {
+      method: "POST"
+    });
+  } finally {
+    currentUser = null;
+
+    $("dashboardView").hidden = true;
+    $("authView").hidden = false;
+    $("logoutBtn").hidden = true;
+
+    $("userPill").textContent = "Not signed in";
+
+    toast("Signed out");
+  }
+};
+
+(async () => {
+  try {
+    const data = await api("/api/me");
+
+    currentUser = data.user;
+
+    showDashboard();
+
+  } catch {}
+})();
+</script>
+
+</body>
+</html>
